@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sora | ウェブ検索</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none}
+body{margin:0;color:#15355b;background:#a9dfff;font:15px system-ui,"Yu Gothic",sans-serif;min-height:100svh}
+canvas{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;z-index:-1}
+header,button,form,nav,section,h2,label{display:flex;align-items:center}
+header{justify-content:flex-end;gap:12px;padding:26px 4%}
+button{font:inherit;color:inherit;gap:7px;border:none;cursor:pointer;background:transparent;justify-content:center}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header button,section button{border-radius:30px;background:#ffffff85;border:1px solid #ffffff99;padding:10px 16px;font-size:14px}
+header button:last-child{padding:10px}
+button:hover{background:#ffffffbd}
+main{width:min(680px,92%);margin:clamp(20px,10svh,140px) auto 0;text-align:center;padding-bottom:24px}
+h1{margin:0 0 31px;display:flex;align-items:center;justify-content:center;gap:17px;font:bold clamp(64px,8vw,94px)/1 Arial,sans-serif;letter-spacing:-.065em}
+h1 svg{width:1.05em;height:.78em;stroke:none}
+nav,section{justify-content:center;gap:10px;flex-wrap:wrap}
+nav button{border-radius:24px;padding:9px 17px;font-weight:600}
+nav button[aria-pressed=true]{background:#193e68;color:white}
+form{background:white;padding:8px 9px 8px 24px;border-radius:50px;box-shadow:0 5px 0 #599ad04a,0 12px 30px #3271af24;margin:19px auto 24px;gap:14px}
+form:focus-within{outline:3px solid #418ce9}
+form svg{width:24px;height:24px;color:#64819f}
+input[type=search]{flex:1;min-width:0;border:none;outline:none;font:inherit;font-size:17px;color:inherit}
+input::placeholder{color:#8093a7}
+form button{background:#246ee9;border-radius:50%;width:52px;height:52px}
+form button:hover{background:#1556c0}
+form button svg{color:white}
+section button{padding:7px 15px;font-size:13px}
+section svg{width:16px;height:16px}
+dialog{width:min(410px,92%);border:none;border-radius:24px;color:inherit;padding:24px;box-shadow:0 12px 48px #21497242}
+dialog::backdrop{background:#15355b44}
+h2,label{margin:0 0 18px;justify-content:space-between}
+dialog button{padding:8px;border-radius:10px}
+dialog button:hover{background:#e6f3ff}
+article{display:flex;justify-content:space-between;border-bottom:1px solid #eef3fa}
+article button{overflow-wrap:anywhere;text-align:left}
+#clear{color:#2262bc;margin-top:16px}
+@media(max-width:540px){
+header{padding:18px}nav{gap:2px}nav button{padding:9px 8px;font-size:13px;gap:4px}nav svg{width:16px}
+form{padding:6px 6px 6px 17px;gap:9px}form button{width:44px;height:44px}section{gap:6px}section button{padding:7px 10px}
+main{margin-top:9svh}}
+@media(max-height:620px){main{margin-top:0}h1{font-size:52px;margin-bottom:12px}header{padding:10px}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<header>
+<button id="recent" data-icon="history">検索履歴</button>
+<button id="prefs" aria-label="設定" data-icon="gear"></button>
+</header>
+<main>
+<h1><svg viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#173b66" d="M2 20v-2H0v-7h2V9h3V7h4V4h2V2h3V0h8v2h3v3h2v5h3v2h2v7h-2v2h-3v1H5v-2z"/>
+<path fill="#fff" d="M2 17v-5h2v-1h3V9h4V5h2V4h2V2h6v2h3v2h1v6h4v2h1v4h-3v2H6v-2H4v-1z"/>
+<path fill="#92cbff" d="M4 16h4v2h16v-2h3v-4h2v2h1v4h-3v2H6v-2H4z"/>
+<path fill="#173b66" d="M12 11h2v3h-2zm8 0h2v3h-2zm-5 3h1v1h2v-1h1v2h-4z"/>
+<path fill="#ffaaa0" d="M9 14h3v1H9zm13 0h3v1h-3z"/></svg>Sora</h1>
+<nav aria-label="検索の種類">
+<button data-icon="globe" aria-pressed="true">ウェブ</button>
+<button data-icon="image" data-mode="isch">画像</button>
+<button data-icon="video" data-mode="vid">動画</button>
+<button data-icon="news" data-mode="nws">ニュース</button>
+</nav>
+<form role="search" action="https://www.google.com/search" target="_blank" rel="noopener noreferrer">
+<span data-icon="search"></span>
+<input type="search" name="q" aria-label="検索キーワード" placeholder="ウェブを検索" autocomplete="off" required pattern=".*\S.*">
+<input type="hidden" name="tbm" disabled>
+<button data-icon="arrow" aria-label="検索"></button>
+</form>
+<section aria-label="おすすめの検索">
+<button data-icon="sun">今日の天気</button>
+<button data-icon="book">翻訳</button>
+<button data-icon="pin">地図</button>
+</section>
+</main>
+<dialog id="log"><h2>検索履歴<button aria-label="閉じる" data-icon="close"></button></h2><div id="items"></div><button id="clear">履歴をすべて削除</button></dialog>
+<dialog id="settings"><h2>設定<button aria-label="閉じる" data-icon="close"></button></h2>
+<label>新しいタブで開く<input type="checkbox" id="tabs" checked></label>
+<label>この端末に検索履歴を保存<input type="checkbox" id="save"></label>
+<small>検索先は Google です。履歴の保存をオフにすると、このサイトに保存した履歴が消えます。</small></dialog>
+<script src="sky.js"></script>
+<script src="search.js"></script>
+</html>
