@@ -12,7 +12,10 @@ header,button,form,nav,section,h2,label{display:flex;align-items:center}
 header{justify-content:flex-end;gap:12px;padding:26px 4%}
 button{font:inherit;color:inherit;gap:7px;border:none;cursor:pointer;background:transparent;justify-content:center}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
-header button,section button{border-radius:30px;background:#ffffff85;border:1px solid #ffffff99;padding:10px 16px;font-size:14px}
+header a,header button,section button{border-radius:30px;background:#ffffff85;border:1px solid #ffffff99;padding:10px 16px;font-size:14px}
+header a{margin-right:auto;text-decoration:none;color:inherit;display:flex;align-items:center;gap:6px}
+header a:hover{background:white}
+@media(max-width:360px){header{gap:6px}header a,header button{padding:10px 8px;font-size:13px}}
 header button:last-child{padding:10px}
 button:hover{background:#ffffffbd}
 main{width:min(680px,92%);margin:clamp(20px,10svh,140px) auto 0;text-align:center;padding-bottom:24px}
@@ -47,6 +50,7 @@ main{margin-top:9svh}}
 </style>
 <canvas aria-hidden="true"></canvas>
 <header>
+<a href="https://www.google.com/?hl=ja" rel="noreferrer">Googleを開く<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
 <button id="recent" data-icon="history">検索履歴</button>
 <button id="prefs" aria-label="設定" data-icon="gear"></button>
 </header>
@@ -63,7 +67,7 @@ main{margin-top:9svh}}
 <button data-icon="video" data-mode="vid">動画</button>
 <button data-icon="news" data-mode="nws">ニュース</button>
 </nav>
-<form role="search" action="https://www.google.com/search" target="_blank" rel="noopener noreferrer">
+<form role="search" action="https://www.google.com/search" target="_self" rel="noopener noreferrer">
 <span data-icon="search"></span>
 <input type="search" name="q" aria-label="検索キーワード" placeholder="ウェブを検索" autocomplete="off" required pattern=".*\S.*">
 <input type="hidden" name="tbm" disabled>
@@ -77,7 +81,7 @@ main{margin-top:9svh}}
 </main>
 <dialog id="log"><h2>検索履歴<button aria-label="閉じる" data-icon="close"></button></h2><div id="items"></div><button id="clear">履歴をすべて削除</button></dialog>
 <dialog id="settings"><h2>設定<button aria-label="閉じる" data-icon="close"></button></h2>
-<label>新しいタブで開く<input type="checkbox" id="tabs" checked></label>
+<label>検索結果を新しいタブで開く<input type="checkbox" id="tabs"></label>
 <label>この端末に検索履歴を保存<input type="checkbox" id="save"></label>
 <small>検索先は Google です。履歴の保存をオフにすると、このサイトに保存した履歴が消えます。</small></dialog>
 <script src="sky.js"></script>

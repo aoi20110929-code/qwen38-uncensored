@@ -33,7 +33,7 @@ const tabs=get('tabs'), save=get('save'), log=get('log')
 let entries=[]
 try{
  const state=JSON.parse(localStorage.getItem('sora.v1')||'{}')
- tabs.checked=state.tabs!==false
+ tabs.checked=state.tabs===true
  save.checked=!!state.save
  if(save.checked && Array.isArray(state.entries)) entries=state.entries.filter(x=>typeof x==='string')
 }catch{}
